@@ -17,6 +17,19 @@ function extractTitle(markdown) {
   return match ? match[1].trim() : 'Untitled'
 }
 
+// Count words in markdown (strips markdown syntax first)
+function countWords(markdown) {
+  const plain = markdown
+    .replace(/^#{1,6}\s+/gm, '')   // headings
+    .replace(/\*\*?([^*]+)\*\*?/g, '$1') // bold/italic
+    .replace(/`[^`]+`/g, '')        // inline code
+    .replace(/```[\s\S]*?```/g, '') // code blocks
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // links
+    .replace(/[_*~>#\-=|]/g, '')    // misc symbols
+    .trim()
+  return plain.split(/\s+/).filter(w => w.length > 0).length
+}
+
 // GET /api/pages — list all pages
 app.get('/api/pages', (req, res) => {
   const files = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.md'))
@@ -38,7 +51,8 @@ app.get('/api/pages/:slug', (req, res) => {
   }
   const markdown = fs.readFileSync(filePath, 'utf-8')
   const html = marked(markdown)
-  res.json({ slug, html })
+  const wordCount = countWords(markdown)
+  res.json({ slug, html, wordCount })
 })
 
 app.listen(PORT, () => {

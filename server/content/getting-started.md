@@ -32,6 +32,47 @@ During development:
 - **Bi-weekly reports** — track timeline and budget
 - **Continuous feedback** — we iterate based on your input
 
+Here's an example of how we structure a simple API endpoint:
+
+```javascript
+// Example: Express API endpoint
+app.get('/api/projects', async (req, res) => {
+  const projects = await db.query(
+    'SELECT id, name, status FROM projects WHERE active = true'
+  )
+  res.json({ data: projects, count: projects.length })
+})
+```
+
+And a Python data pipeline example:
+
+```python
+import pandas as pd
+
+def process_report(filepath: str) -> dict:
+    df = pd.read_csv(filepath)
+    summary = {
+        "total_rows": len(df),
+        "columns": list(df.columns),
+        "missing": df.isnull().sum().to_dict(),
+    }
+    return summary
+```
+
+A sample CI/CD configuration:
+
+```bash
+#!/bin/bash
+echo "Running tests..."
+npm test -- --ci --coverage
+
+echo "Building..."
+npm run build
+
+echo "Deploying to staging..."
+rsync -avz ./dist/ deploy@staging.example.com:/var/www/app/
+```
+
 ## Step 5: Launch & Support
 
 After launch:
