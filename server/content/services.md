@@ -32,4 +32,4 @@ Leverage artificial intelligence to automate repetitive tasks and uncover hidden
 
 ---
 
-Contact us at [services@techvision.example.com](mailto:services@techvision.example.com) to discuss your project.
+Contact us at [services@bluetechvision.example.com](mailto:services@bluetechvision.example.com) to discuss your project.

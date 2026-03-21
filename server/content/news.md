@@ -26,4 +26,4 @@ TechVision hosted its first community tech meetup with 150+ attendees. Topics co
 
 ---
 
-Subscribe to our newsletter to stay updated: newsletter@techvision.example.com
+Subscribe to our newsletter to stay updated: newsletter@bluetechvision.example.com

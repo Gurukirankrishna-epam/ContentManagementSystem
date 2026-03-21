@@ -1,11 +1,366 @@
+/* ---- Reset ---- */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* ---- Root variables (EPAM Theme B) ---- */
+:root {
+  --epam-blue: #39f;           /* EPAM brand blue */
+  --epam-blue-dark: #007acc;
+  --header-height: 56px;
+  --sidebar-width: 240px;
+  --sidebar-bg: #f4f5f7;
+  --sidebar-border: #dde1e7;
+  --sidebar-active-bg: #e0ecff;
+  --sidebar-active-color: #0055cc;
+  --text-primary: #1a1a2e;
+  --text-secondary: #555;
+  --content-bg: #ffffff;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
 body {
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font);
+  color: var(--text-primary);
+  background: var(--content-bg);
+}
+
+/* ---- App shell ---- */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---- Header ---- */
+.header {
+  height: var(--header-height);
+  background: var(--epam-blue);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  z-index: 10;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.logo-epam {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.logo-divider {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.5);
+}
+
+.logo-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.92);
+}
+
+/* ---- Layout: sidebar + main ---- */
+.layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.sidebar-heading {
+  padding: 16px 18px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #888;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px 16px;
+}
+
+.sidebar-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 5px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  font-family: var(--font);
+}
+
+.sidebar-item:hover {
+  background: #e8edf4;
+  color: var(--text-primary);
+}
+
+.sidebar-item.active {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-active-color);
+  font-weight: 600;
+}
+
+.sidebar-empty {
+  padding: 12px;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+/* ---- Main content area ---- */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--content-bg);
+}
+
+/* ---- Breadcrumb ---- */
+.breadcrumb {
+  padding: 12px 32px;
+  font-size: 0.8rem;
+  color: #888;
+  border-bottom: 1px solid #eaeaea;
+  background: #fafafa;
+  flex-shrink: 0;
+}
+
+.breadcrumb-sep {
+  margin: 0 6px;
+  color: #bbb;
+}
+
+.breadcrumb-active {
+  color: var(--epam-blue-dark);
+  font-weight: 500;
+}
+
+/* ---- Content body ---- */
+.content-body {
+  padding: 36px 40px;
+  max-width: 820px;
+  line-height: 1.75;
+}
+
+.content-body h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--epam-blue);
+  padding-bottom: 10px;
+}
+
+.content-body h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 28px;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.content-body h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.content-body p {
+  margin-bottom: 14px;
   color: #333;
-  background: #fff;
+}
+
+.content-body ul,
+.content-body ol {
+  margin: 0 0 14px 24px;
+}
+
+.content-body li {
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.content-body a {
+  color: var(--epam-blue-dark);
+  text-decoration: none;
+}
+
+.content-body a:hover {
+  text-decoration: underline;
+}
+
+.content-body code {
+  background: #f0f4f8;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.88em;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  color: #c7254e;
+}
+
+.content-body pre {
+  background: #f0f4f8;
+  padding: 16px 18px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--epam-blue);
+}
+
+.content-body pre code {
+  background: none;
+  padding: 0;
+  color: var(--text-primary);
+  font-size: 0.87em;
+}
+
+.content-body blockquote {
+  border-left: 4px solid var(--epam-blue);
+  margin: 0 0 14px;
+  padding: 8px 16px;
+  background: #f0f6ff;
+  color: #555;
+  font-style: italic;
+  border-radius: 0 4px 4px 0;
+}
+
+.content-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+
+.content-body th {
+  background: var(--sidebar-bg);
+  padding: 9px 12px;
+  text-align: left;
+  font-weight: 600;
+  border: 1px solid var(--sidebar-border);
+}
+
+.content-body td {
+  padding: 8px 12px;
+  border: 1px solid var(--sidebar-border);
+}
+
+.content-body tr:nth-child(even) td {
+  background: #fafbfc;
+}
+
+/* ---- Loading state ---- */
+.content-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 40px;
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid #dde1e7;
+  border-top-color: var(--epam-blue);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.content-empty {
+  padding: 48px 40px;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+/* ---- Search bar ---- */
+.searchbar {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 6px;
+  padding: 0 10px;
+  gap: 8px;
+  width: 260px;
+  transition: background 0.2s;
+}
+
+.searchbar:focus-within {
+  background: rgba(255,255,255,0.3);
+  border-color: rgba(255,255,255,0.7);
+}
+
+.searchbar-icon {
+  width: 16px;
+  height: 16px;
+  color: rgba(255,255,255,0.75);
+  flex-shrink: 0;
+}
+
+.searchbar-input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 0.88rem;
+  font-family: var(--font);
+  padding: 7px 0;
+}
+
+.searchbar-input::placeholder {
+  color: rgba(255,255,255,0.65);
+}
+
+.searchbar-clear {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.75);
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 2px 2px 0;
+}
+
+.searchbar-clear:hover {
+  color: #fff;
 }
