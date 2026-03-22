@@ -1,3 +1,7 @@
+---
+category: Services
+tags: [development, cloud, data, ai, mobile]
+---
 # Our Services
 
 ## Web Application Development

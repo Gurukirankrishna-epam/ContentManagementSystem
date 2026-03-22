@@ -1,6 +1,10 @@
+---
+category: Company
+tags: [overview, mission, company]
+---
 # About Us
 
-Welcome to **TechVision Solutions** — a technology consulting company helping businesses transform their digital operations.
+Welcome to **BlueTechVision Solutions** — a technology consulting company helping businesses transform their digital operations.
 
 ## Our Mission
 
@@ -12,6 +16,7 @@ We believe that technology should simplify, not complicate. Our team works with 
 - **Custom Development** — Our engineers build tailored solutions that fit your specific needs
 - **Cloud Migration** — We guide your transition to cloud infrastructure safely and efficiently
 - **Data Analytics** — We turn your data into actionable insights for better decision-making
+- **Cyber Security** — We Ensure we keep you Safe and compliant
 
 ## Our Approach
 

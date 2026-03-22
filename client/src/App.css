@@ -643,6 +643,293 @@ body {
 }
 
 /* ══════════════════════════════════════════
+   SIDEBAR — CATEGORY GROUPS
+══════════════════════════════════════════ */
+.sidebar-group {
+  border-top: 1px solid var(--epam-gray-200);
+}
+
+.sidebar-group:first-child {
+  border-top: none;
+}
+
+/* ── Tag filter area ── */
+.sidebar-tags {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--epam-gray-200);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 8px;
+}
+
+/* Tag pill — base */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--epam-gray-100);
+  border: 1px solid var(--epam-gray-200);
+  color: var(--epam-gray-600);
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-family: var(--font);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+  padding: 3px 9px;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.tag-pill:hover {
+  background: var(--epam-lime);
+  border-color: var(--epam-lime-dark);
+  color: var(--epam-black);
+}
+
+/* Active tag — filled lime */
+.tag-pill.active {
+  background: var(--epam-lime);
+  border-color: var(--epam-lime-dark);
+  color: var(--epam-black);
+}
+
+/* Smaller variant used in search results / meta bar */
+.tag-pill.small {
+  font-size: 0.65rem;
+  padding: 2px 7px;
+  cursor: default;
+}
+
+/* ══════════════════════════════════════════
+   EDIT BUTTON & SAVE/CANCEL — meta bar controls
+══════════════════════════════════════════ */
+.meta-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: 1px solid var(--epam-gray-200);
+  color: var(--epam-gray-600);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-edit svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.btn-edit:hover {
+  border-color: var(--epam-lime-dark);
+  color: var(--epam-black);
+  background: rgba(182,224,78,0.08);
+}
+
+.btn-save {
+  background: var(--epam-lime);
+  border: none;
+  color: var(--epam-black);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: var(--font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 16px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.15s;
+}
+
+.btn-save:hover:not(:disabled) {
+  background: var(--epam-lime-dark);
+}
+
+.btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  background: none;
+  border: 1px solid var(--epam-gray-200);
+  color: var(--epam-gray-600);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-cancel:hover:not(:disabled) {
+  background: var(--epam-gray-100);
+  border-color: var(--epam-gray-400);
+}
+
+.btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Save error message ── */
+.save-error {
+  padding: 10px 48px;
+  font-size: 0.8rem;
+  color: #c0392b;
+  background: #fdf0ef;
+  border-bottom: 1px solid #f5c6c2;
+}
+
+/* ══════════════════════════════════════════
+   MARKDOWN EDITOR
+══════════════════════════════════════════ */
+.editor-area {
+  padding: 32px 48px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.editor-textarea {
+  width: 100%;
+  min-height: 520px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--epam-gray-800);
+  background: var(--epam-gray-100);
+  border: 1px solid var(--epam-gray-200);
+  border-left: 3px solid var(--epam-lime);
+  border-radius: 0;
+  padding: 20px 22px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.editor-textarea:focus {
+  border-color: var(--epam-lime);
+  background: var(--epam-white);
+}
+
+.editor-hint {
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--epam-gray-400);
+  line-height: 1.5;
+}
+
+.editor-hint code {
+  font-family: var(--font-mono);
+  background: var(--epam-gray-200);
+  padding: 0 4px;
+  font-size: 0.78rem;
+}
+
+/* ══════════════════════════════════════════
+   FULL-TEXT SEARCH RESULTS
+══════════════════════════════════════════ */
+.search-results {
+  padding: 40px 48px 64px;
+  max-width: 800px;
+}
+
+.search-results-heading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--epam-black);
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--epam-lime);
+}
+
+.search-result-card {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--epam-gray-200);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.search-result-card:hover {
+  background: var(--epam-gray-100);
+  padding-left: 12px;
+  padding-right: 12px;
+  margin-left: -12px;
+  margin-right: -12px;
+}
+
+.search-result-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--epam-black);
+  margin-bottom: 6px;
+}
+
+/* Highlighted match inside title */
+.search-result-title mark {
+  background: rgba(182,224,78,0.45);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 1px;
+}
+
+.search-result-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.search-result-category {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--epam-gray-400);
+}
+
+.search-result-snippet {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--epam-gray-600);
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+/* Highlighted match inside snippets */
+.search-result-snippet mark {
+  background: rgba(182,224,78,0.45);
+  color: var(--epam-black);
+  font-weight: 600;
+  padding: 0 2px;
+  border-radius: 1px;
+}
+
+/* ══════════════════════════════════════════
    SCROLLBAR — minimal, epam-style
 ══════════════════════════════════════════ */
 ::-webkit-scrollbar {

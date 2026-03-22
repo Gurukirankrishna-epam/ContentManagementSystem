@@ -1,3 +1,7 @@
+---
+category: News
+tags: [news, updates, awards, cloud, ai]
+---
 # News & Updates
 
 ## February 2026 — New AI Practice Launched

@@ -1,3 +1,7 @@
+---
+category: Support
+tags: [faq, pricing, support, onboarding]
+---
 # Frequently Asked Questions
 
 ## How do I get started with TechVision?

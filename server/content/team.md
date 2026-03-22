@@ -1,3 +1,7 @@
+---
+category: Company
+tags: [team, people, culture, leadership]
+---
 # Our Team
 
 ## Leadership
